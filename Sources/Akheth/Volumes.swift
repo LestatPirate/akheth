@@ -105,11 +105,13 @@ struct Volume: Identifiable, Equatable {
         let busy = Set(mounts().map(\.on))
         func free(_ p: String) -> Bool {
             guard !busy.contains(p) else { return false }
-            // Uma pasta vazia, nossa e sem nada montado é o que fica de uma montagem interrompida (disco arrancado):
-            // o rmdir só apaga pastas vazias, por isso nunca leva ficheiros.
+            // Uma pasta vazia, nossa e sem nada montado é o que fica de uma montagem interrompida (disco arrancado).
+            // Não se pode apagar (/Volumes é do root), mas pode-se montar nela; ao desmontar, o macFUSE apaga-a.
             var st = stat()
-            if lstat(p, &st) == 0, st.st_mode & S_IFMT == S_IFDIR, st.st_uid == getuid(), rmdir(p) == 0 {
+            if lstat(p, &st) == 0, st.st_mode & S_IFMT == S_IFDIR, st.st_uid == getuid(),
+               (try? FileManager.default.contentsOfDirectory(atPath: p))?.isEmpty == true {
                 Log.note("pasta vazia \(p) reaproveitada")
+                return true
             }
             return !FileManager.default.fileExists(atPath: p)
         }
