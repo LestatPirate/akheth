@@ -12,7 +12,7 @@
 
 <br>
 
-[![Descarregar](https://img.shields.io/badge/DESCARREGAR-v0.1.0-111111?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+[![Descarregar](https://img.shields.io/badge/DESCARREGAR-v0.1.1-111111?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
 [![Site](https://img.shields.io/badge/SITE-lestatpirate.github.io%2Fakheth-111111?style=for-the-badge&logo=github&logoColor=white)](https://lestatpirate.github.io/akheth/)
 [![Licença](https://img.shields.io/badge/LICEN%C3%87A-MIT-111111?style=for-the-badge)](LICENSE)
 [![Apoiar](https://img.shields.io/badge/APOIAR-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/lestat013)
@@ -55,7 +55,7 @@ As apps pagas usam controladores próprios, em geral mais rápidos, e têm supor
 
 ### Instalação
 
-1. Descarrega o `Akheth-0.1.0.dmg` da [última versão](../../releases/latest), abre-o e arrasta o Akheth para Aplicações. Precisa do **macOS 15.4 ou posterior**, Apple Silicon ou Intel.
+1. Descarrega o `Akheth-0.1.1.dmg` da [última versão](../../releases/latest), abre-o e arrasta o Akheth para Aplicações. Precisa do **macOS 15.4 ou posterior**, Apple Silicon ou Intel.
 2. A app não está notarizada pela Apple. Na primeira abertura, o macOS mostra «Akheth não aberto». Clica OK e vai a Definições do Sistema → Privacidade e Segurança → Segurança → **Abrir mesmo assim**.
 3. Segue o assistente, que faz quatro passos:
    - Confirma o motor NTFS.
@@ -119,7 +119,7 @@ The paid apps use their own drivers, usually faster, and come with commercial su
 
 ### Install
 
-1. Download `Akheth-0.1.0.dmg` from the [latest release](../../releases/latest), open it and drag Akheth to Applications. It needs **macOS 15.4 or later**, on Apple Silicon or Intel.
+1. Download `Akheth-0.1.1.dmg` from the [latest release](../../releases/latest), open it and drag Akheth to Applications. It needs **macOS 15.4 or later**, on Apple Silicon or Intel.
 2. The app is not notarized by Apple. On first launch macOS shows “Akheth Not Opened”. Click Done and go to System Settings → Privacy & Security → Security → **Open Anyway**.
 3. Follow the assistant, which takes four steps:
    - It checks the NTFS engine.

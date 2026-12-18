@@ -3,7 +3,7 @@
 # Gera dist/Akheth.app e dist/Akheth-<versão>.dmg. Assinatura ad hoc, salvo se SIGN_IDENTITY estiver definida.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-0.1.0}"; BUILD="${BUILD:-1}"; SIGN="${SIGN_IDENTITY:-}"
+VERSION="${VERSION:-0.1.1}"; BUILD="${BUILD:-1}"; SIGN="${SIGN_IDENTITY:-}"
 # Identidade estável: o macOS lembra as permissões (por exemplo, acesso a volumes amovíveis) entre versões.
 # Por omissão, a local «Akheth Release Signing» (porta-chaves próprio, fora do repositório; cópia em ~/.akheth-signing); senão ad hoc.
 KC_ARGS=()
