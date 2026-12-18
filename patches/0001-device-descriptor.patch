@@ -1,0 +1,51 @@
+--- a/libntfs-3g/unix_io.c	2026-12-17 20:50:39
++++ b/libntfs-3g/unix_io.c	2026-12-17 20:50:39
+@@ -119,12 +119,28 @@
+ 	struct flock flk;
+ 	struct stat sbuf;
+ 	int err;
++	int inherited;
+ 
+ 	if (NDevOpen(dev)) {
+ 		errno = EBUSY;
+ 		return -1;
+ 	}
+-	if (stat(dev->d_name, &sbuf)) {
++	/*
++	 * Akheth: "/dev/fd/N" means a descriptor already opened by the caller
++	 * (on macOS, through /usr/libexec/authopen). Use it as it is instead of
++	 * opening the device again, which macOS refuses for external disks.
++	 */
++	inherited = -1;
++	if (!strncmp(dev->d_name, "/dev/fd/", 8)) {
++		char *end;
++		long n = strtol(dev->d_name + 8, &end, 10);
++		if (*end || n < 0 || n > 1024) {
++			errno = EINVAL;
++			return -1;
++		}
++		inherited = (int)n;
++	}
++	if (inherited >= 0 ? fstat(inherited, &sbuf) : stat(dev->d_name, &sbuf)) {
+ 		ntfs_log_perror("Failed to access '%s'", dev->d_name);
+ 		return -1;
+ 	}
+@@ -140,7 +156,17 @@
+ 	 */ 
+ 	if (!NDevBlock(dev) && (flags & O_RDWR) == O_RDWR)
+ 		flags |= O_EXCL;
+-	*(int*)dev->d_private = open(dev->d_name, flags);
++	if (inherited >= 0) {
++		/* The caller decides read-only or read-write when opening. */
++		int mode = fcntl(inherited, F_GETFL);
++		if (mode == -1 || ((flags & O_RDWR) == O_RDWR
++				&& (mode & O_ACCMODE) != O_RDWR)) {
++			err = (mode == -1) ? errno : EROFS;
++			goto err_out;
++		}
++		*(int*)dev->d_private = dup(inherited);
++	} else
++		*(int*)dev->d_private = open(dev->d_name, flags);
+ 	if (*(int*)dev->d_private == -1) {
+ 		err = errno;
+ 			/* if permission error and rw, retry read-only */

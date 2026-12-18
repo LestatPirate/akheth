@@ -1,0 +1,17 @@
+--- a/src/ntfs-3g.c	2026-12-17 20:52:36
++++ b/src/ntfs-3g.c	2026-12-17 20:52:36
+@@ -4593,8 +4593,12 @@
+ 		goto err_out;
+ 	}
+ 
+-#if !(defined(__sun) && defined (__SVR4))
+-	/* Always use fuseblk for block devices unless it's surely missing. */
++#if !(defined(__sun) && defined (__SVR4)) && !defined(__APPLE__)
++	/*
++	 * Always use fuseblk for block devices unless it's surely missing.
++	 * Akheth: macFUSE has no fuseblk, so on macOS a block device opened
++	 * by the caller is handled like any other device file.
++	 */
+ 	if (S_ISBLK(sbuf.st_mode) && (fstype != FSTYPE_FUSE))
+ 		ctx->blkdev = TRUE;
+ #endif

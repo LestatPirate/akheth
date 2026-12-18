@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akheth — Write to NTFS drives on the Mac, no password for every drive (free, open source)</title>
+<meta name="description" content="Akheth is a free, open-source macOS app that makes Windows NTFS USB sticks and drives writable as soon as you plug them in. A guided assistant installs macFUSE; it formats, repairs and keeps Finder tags. A free alternative to Tuxera and Paragon.">
+<link rel="canonical" href="https://lestatpirate.github.io/akheth/">
+<link rel="alternate" hreflang="en" href="https://lestatpirate.github.io/akheth/">
+<link rel="alternate" hreflang="pt" href="https://lestatpirate.github.io/akheth/pt/">
+<link rel="alternate" hreflang="x-default" href="https://lestatpirate.github.io/akheth/">
+<link rel="icon" href="brand/AkhethLogo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lestatpirate.github.io/akheth/">
+<meta property="og:title" content="Akheth — Windows drives, ready to write on the Mac">
+<meta property="og:description" content="Plug in the NTFS drive and write. No password for every drive, no Terminal, no kernel extension. Free (MIT).">
+<meta property="og:image" content="https://lestatpirate.github.io/akheth/brand/AkhethLogo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Akheth","operatingSystem":"macOS 15.4+","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1.0","url":"https://lestatpirate.github.io/akheth/","downloadUrl":"https://github.com/LestatPirate/akheth/releases/download/v0.1.0/Akheth-0.1.0.dmg","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Alex Felizardo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{
+  --bg:#0f1115;--bg2:#161a22;--card:#1b2029;--line:#2a3140;--text:#e8ebf1;--muted:#9aa3b5;
+  --accent:#d9a441;--accent2:#2e6da4;--warn:#f6b73c;--paypal:#0070BA;--maxw:1120px;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f7fb;--bg2:#ffffff;--card:#ffffff;--line:#e3e7ef;--text:#15181f;--muted:#5d6678;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+header.top img{width:30px;height:30px;border-radius:7px}
+header.top .brand{font-weight:700;letter-spacing:.18em}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px}
+header.top nav a{color:var(--text);opacity:.85}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang a{color:var(--text);padding:5px 12px;font-size:13px;opacity:.7}
+.lang a:hover{text-decoration:none;opacity:1}
+.lang a.on{background:var(--accent);color:#fff;opacity:1}
+.alt .card h3{margin-top:0}
+.alt .card p+p{margin-top:10px}
+.alt .card p strong{color:var(--text)}
+@media (max-width:720px){header.top nav a.nl{display:none}}
+.hero{padding:72px 0 36px;text-align:center}
+.hero img.logo{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(34px,6vw,60px);letter-spacing:.22em;margin:22px 0 8px}
+.hero .tag{font-size:clamp(20px,3vw,28px);font-weight:600;margin:0}
+.hero .sub{color:var(--muted);font-size:18px;margin:10px auto 26px;max-width:640px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.paypal{background:var(--paypal);border-color:var(--paypal);color:#fff}
+.hero .note{color:var(--muted);font-size:13px;margin-top:12px}
+.shot{display:block;max-width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35);margin:36px auto 0}
+section{padding:64px 0}
+section h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;text-align:center}
+section p.lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 36px;font-size:17px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{font-size:28px;line-height:1}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.one{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.cmp th,table.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td.ok{text-align:center;font-size:20px;color:var(--accent2);white-space:nowrap}
+table.cmp td.apps{color:var(--muted);font-size:14px}
+table.cmp td strong{font-weight:600}
+.uniq{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.uniq .card{display:flex;gap:14px}
+.uniq .n{flex:0 0 36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:700}
+.uniq h3{margin:0 0 4px;font-size:17px}
+.two{display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.two img{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.two ul{margin:0;padding-left:20px;color:var(--muted)}
+.two li{margin:6px 0}
+.two li strong{color:var(--text)}
+.new .card h3{font-size:16px}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps .card{position:relative;padding-top:26px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+.support{text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:34px 24px;max-width:720px;margin:0 auto}
+.support h2{margin-bottom:6px}
+.support p{color:var(--muted);margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted);text-decoration:underline}
+.sm{font-size:13px;color:var(--muted)}
+.menu{max-width:400px;margin:40px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:8px;font-size:14px}
+.menu div{padding:5px 12px;border-radius:6px;white-space:nowrap}
+.menu .h{color:var(--muted);font-weight:600}
+.menu .on{background:var(--accent);color:#fff}
+.menu .off{color:var(--muted);opacity:.6}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+.icons{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.icons figure{margin:0;text-align:center;color:var(--muted);font-size:14px}
+.icons img{width:128px;height:128px;display:block;margin-bottom:6px}
+.other{display:flex;gap:18px;align-items:center;max-width:720px;margin:0 auto}
+.other img{width:72px;height:72px;border-radius:16px}
+.other h3{margin:0 0 4px}
+.other p{margin:0;color:var(--muted)}
+.shots{display:grid;gap:24px;grid-template-columns:1fr 1fr;max-width:900px;margin:36px auto 0}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+.shots img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.cmpwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="brand/AkhethLogo.png" alt="">
+    <span class="brand">AKHETH</span>
+    <nav>
+      <a class="nl" href="#funcoes">Features</a>
+      <a class="nl" href="#porque">Why Akheth</a>
+      <a class="nl" href="#instalar">Install</a>
+      <a href="https://github.com/LestatPirate/akheth">GitHub</a>
+      <span class="lang"><a href="pt/" class="" hreflang="pt" onclick="keep('pt')">PT</a><a href="./" class="on" hreflang="en" onclick="keep('en')">EN</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <img class="logo" src="brand/AkhethLogo.png" alt="Akheth">
+  <h1>A K H E T H</h1>
+  <p class="tag">Windows drives, ready to write on the Mac.</p>
+  <p class="sub">
+    macOS reads NTFS drives but cannot write to them. With Akheth, you plug in the USB stick or drive and write: no password for every drive, no Terminal, no kernel extension. Free and open source (MIT).
+  </p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/LestatPirate/akheth/releases/download/v0.1.0/Akheth-0.1.0.dmg">⬇︎ Download for macOS</a>
+    <a class="btn" href="https://github.com/LestatPirate/akheth">Source on GitHub</a>
+    <a class="btn paypal" href="https://paypal.me/lestat013">♥ Support on PayPal</a>
+  </div>
+  <p class="note">macOS 15.4 or later · Apple Silicon and Intel · version 0.1.0 · <a href="https://github.com/LestatPirate/akheth/releases">all releases</a></p>
+  <div class="menu">
+    <div class="h">Akheth</div>
+    <div>💽 &nbsp;PENDRIVE &nbsp;<span class="sm">· 32 GB · Read and write</span></div>
+    <div>💽 &nbsp;BACKUP &nbsp;<span class="sm">· 1 TB · Read and write</span></div>
+    <hr>
+    <div>Format… &nbsp;&nbsp; Status…</div>
+  </div>
+  <p class="note">Illustration of the menu. The app's interface is in Portuguese.</p>
+</div>
+
+<section class="one" id="funcoes">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lead">Everything you need to use Windows drives on the Mac, in one menu bar app.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">⚡️</div><h3>Automatic write access</h3><p>Plug in the drive and it shows up in the Finder, read and write. No button to press and no password for each drive.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>Guided setup</h3><p>An assistant downloads macFUSE from its official page, shows where to allow the extension and finishes everything. No Terminal, no Homebrew.</p></div>
+      <div class="card"><div class="ic">🧹</div><h3>Format</h3><p>As NTFS, exFAT, FAT32, APFS or Mac OS Extended, from the menu.</p></div>
+      <div class="card"><div class="ic">🩺</div><h3>Check and repair</h3><p>Fixes an NTFS volume with errors, or one pulled out without ejecting, and puts it back in write mode.</p></div>
+      <div class="card"><div class="ic">🏷️</div><h3>Finder tags</h3><p>Tags, colours and other macOS attributes are stored on the NTFS drive itself.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Careful with your data</h3><p>Waits for writes to finish before ejecting, never mounts the same drive twice, and cleans up if you pull a drive without ejecting it.</p></div>
+      <div class="card"><div class="ic">🔄</div><h3>Always ready</h3><p>Starts with the Mac and looks for new versions of Akheth and macFUSE each time it opens.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>No kernel extension</h3><p>Uses Apple's FSKit through macFUSE. There is no need to lower the Mac's security.</p></div>
+    </div>
+    <div class="shots">
+      <img src="shots/assistente-macfuse.png" alt="">
+      <img src="shots/assistente-pronto.png" alt="">
+    </div>
+    <p class="sm" style="text-align:center;margin-top:12px">The assistant, downloading macFUSE and with everything ready.</p>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="wrap">
+    <h2>Why Akheth</h2>
+    <p class="lead">The well-known apps are either paid or need the Terminal. Akheth is free and does the work on its own.</p>
+    <div class="cmpwrap">
+    <table class="cmp">
+      <tr><th></th><th>Akheth</th><th>Paid apps<br><span class="sm">Tuxera, Paragon, iBoysoft</span></th><th>Free options<br><span class="sm">ntfs-3g from the Terminal, Mounty</span></th></tr>
+      <tr><td><strong>Price</strong></td><td class="me">Free</td><td>Licence or subscription</td><td>Free</td></tr>
+      <tr><td><strong>Code</strong></td><td class="me">Open (MIT)</td><td>Closed</td><td>Open</td></tr>
+      <tr><td><strong>Setup</strong></td><td class="me">Assistant, one click per step</td><td>Own installer</td><td>Terminal and Homebrew</td></tr>
+      <tr><td><strong>When a drive is plugged in</strong></td><td class="me">Ready to write, no password</td><td>Ready to write</td><td>Mount by hand or with a password</td></tr>
+      <tr><td><strong>Format and repair</strong></td><td class="me">Yes</td><td>Yes</td><td>From the Terminal</td></tr>
+      <tr><td><strong>Kernel extension</strong></td><td class="me">No (FSKit)</td><td>Depends on the app and version</td><td>No (macFUSE)</td></tr>
+    </table>
+    </div>
+    <p class="sm" style="text-align:center;margin-top:18px;max-width:760px;margin-left:auto;margin-right:auto">The paid apps use their own drivers, usually faster, and come with commercial support. Akheth uses the free ntfs-3g engine, the one Tuxera publishes as open source: more than enough for everyday USB sticks and drives, and it costs nothing.</p>
+  </div>
+</section>
+
+<section class="one" id="instalar">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lead">macOS 15.4 or later, Apple Silicon and Intel. The password is only asked during setup.</p>
+    <div class="steps">
+      <div class="card"><h3>Download</h3><p>Download <a href="https://github.com/LestatPirate/akheth/releases/download/v0.1.0/Akheth-0.1.0.dmg"><code>Akheth-0.1.0.dmg</code></a>, open it and drag Akheth to Applications.</p></div>
+      <div class="card"><h3>First launch</h3><p>The app is not notarized: macOS shows “Akheth Not Opened”. Click Done, go to System Settings → Privacy &amp; Security → Security → <strong>Open Anyway</strong>.</p></div>
+      <div class="card"><h3>Assistant</h3><p>It installs macFUSE, helps you turn on its extension in Settings (sometimes with a restart) and installs automatic preparation.</p></div>
+      <div class="card"><h3>Plug in a drive</h3><p>The first time, macOS asks whether Akheth may access removable volumes: <strong>Allow</strong>. After that, every drive is ready on its own.</p></div>
+    </div>
+    <p class="sm" style="text-align:center;margin-top:18px">Uninstall: Estado… (Status) → Desinstalar… (Uninstall). macFUSE stays, because other apps may use it.</p>
+    <p class="sm" style="text-align:center">Limitations: BitLocker drives are not supported; a hibernated Windows, or one with “Fast Startup”, leaves the drive read-only so no data is lost.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="display:grid;gap:16px">
+    <div class="card other">
+      <img src="https://lestatpirate.github.io/toth/brand/TothLogo.png" alt="Toth">
+      <div>
+        <h3>By the same author: Toth</h3>
+        <p>Capture, annotate, record and edit your screen on the Mac, in one free, open-source app. <a href="https://lestatpirate.github.io/toth/">Meet Toth</a></p>
+      </div>
+    </div>
+    <div class="card other">
+      <img src="https://lestatpirate.github.io/udjath/brand/UdjathLogo.png" alt="Udjath">
+      <div>
+        <h3>By the same author: Udjath</h3>
+        <p>Switch your Mac's display resolution from the menu bar, ultrawide included, with automatic revert. <a href="https://lestatpirate.github.io/udjath/">Meet Udjath</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="support">
+      <h2>☕ Enjoying Akheth?</h2>
+      <p>The project is free and open, and will stay that way. If you would like to help keep it going, you can support it voluntarily. Nothing in the app depends on it.</p>
+      <a class="btn paypal" href="https://paypal.me/lestat013">♥ Support on PayPal</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Alex Felizardo · <a href="https://github.com/LestatPirate/akheth/blob/main/LICENSE">MIT</a> · <a href="https://github.com/LestatPirate/akheth/blob/main/THIRD_PARTY_NOTICES.md">Third-party software</a> · <a href="https://github.com/LestatPirate/akheth/blob/main/TRADEMARKS.md">Trademarks</a></p>
+    <p>In Egyptian mythology, the akhet is the horizon, where the sun passes from one world to the other. Akheth connects two worlds: the Mac and Windows.</p>
+  </div>
+</footer>
+
+<script>
+function keep(l){try{localStorage.setItem('akheth-lang',l)}catch(e){}}
+(function(){var l=null;try{l=localStorage.getItem('akheth-lang')}catch(e){}
+if(l==='pt'||(!l&&(navigator.language||'').toLowerCase().indexOf('pt')===0)){location.replace('pt/'+location.hash)}})();
+</script>
+</body>
+</html>

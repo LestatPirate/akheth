@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-pt>Akheth — Escrever em discos NTFS no Mac, sem senha a cada disco (gratuito e livre)</title>
+<title data-en>Akheth — Write to NTFS drives on the Mac, no password for every drive (free, open source)</title>
+<meta name="description" content="Akheth: app gratuita e de código aberto para macOS que deixa pens e discos NTFS do Windows prontos para escrita assim que os ligas. Assistente instala o macFUSE, formata, repara e guarda etiquetas do Finder. Alternativa livre ao Tuxera e ao Paragon." data-pt>
+<meta name="description" content="Akheth is a free, open-source macOS app that makes Windows NTFS USB sticks and drives writable as soon as you plug them in. A guided assistant installs macFUSE; it formats, repairs and keeps Finder tags. A free alternative to Tuxera and Paragon." data-en>
+<link rel="canonical" href="{{SELF}}">
+<link rel="alternate" hreflang="en" href="{{URL_EN}}">
+<link rel="alternate" hreflang="pt" href="{{URL_PT}}">
+<link rel="alternate" hreflang="x-default" href="{{URL_EN}}">
+<link rel="icon" href="{{BASE}}brand/AkhethLogo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SELF}}">
+<meta property="og:title" content="Akheth — discos do Windows, prontos para escrita no Mac" data-pt>
+<meta property="og:title" content="Akheth — Windows drives, ready to write on the Mac" data-en>
+<meta property="og:description" content="Liga o disco NTFS e escreve. Sem senha a cada disco, sem Terminal, sem extensão de kernel. Gratuito (MIT)." data-pt>
+<meta property="og:description" content="Plug in the NTFS drive and write. No password for every drive, no Terminal, no kernel extension. Free (MIT)." data-en>
+<meta property="og:image" content="https://lestatpirate.github.io/akheth/brand/AkhethLogo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Akheth","operatingSystem":"macOS 15.4+","applicationCategory":"UtilitiesApplication","softwareVersion":"{{VERSION}}","url":"{{SELF}}","downloadUrl":"{{ZIP}}","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Alex Felizardo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{
+  --bg:#0f1115;--bg2:#161a22;--card:#1b2029;--line:#2a3140;--text:#e8ebf1;--muted:#9aa3b5;
+  --accent:#d9a441;--accent2:#2e6da4;--warn:#f6b73c;--paypal:#0070BA;--maxw:1120px;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f7fb;--bg2:#ffffff;--card:#ffffff;--line:#e3e7ef;--text:#15181f;--muted:#5d6678;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+header.top img{width:30px;height:30px;border-radius:7px}
+header.top .brand{font-weight:700;letter-spacing:.18em}
+header.top nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px}
+header.top nav a{color:var(--text);opacity:.85}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang a{color:var(--text);padding:5px 12px;font-size:13px;opacity:.7}
+.lang a:hover{text-decoration:none;opacity:1}
+.lang a.on{background:var(--accent);color:#fff;opacity:1}
+.alt .card h3{margin-top:0}
+.alt .card p+p{margin-top:10px}
+.alt .card p strong{color:var(--text)}
+@media (max-width:720px){header.top nav a.nl{display:none}}
+.hero{padding:72px 0 36px;text-align:center}
+.hero img.logo{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(34px,6vw,60px);letter-spacing:.22em;margin:22px 0 8px}
+.hero .tag{font-size:clamp(20px,3vw,28px);font-weight:600;margin:0}
+.hero .sub{color:var(--muted);font-size:18px;margin:10px auto 26px;max-width:640px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.paypal{background:var(--paypal);border-color:var(--paypal);color:#fff}
+.hero .note{color:var(--muted);font-size:13px;margin-top:12px}
+.shot{display:block;max-width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35);margin:36px auto 0}
+section{padding:64px 0}
+section h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;text-align:center}
+section p.lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 36px;font-size:17px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{font-size:28px;line-height:1}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.one{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.cmp th,table.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td.ok{text-align:center;font-size:20px;color:var(--accent2);white-space:nowrap}
+table.cmp td.apps{color:var(--muted);font-size:14px}
+table.cmp td strong{font-weight:600}
+.uniq{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.uniq .card{display:flex;gap:14px}
+.uniq .n{flex:0 0 36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:700}
+.uniq h3{margin:0 0 4px;font-size:17px}
+.two{display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.two img{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.two ul{margin:0;padding-left:20px;color:var(--muted)}
+.two li{margin:6px 0}
+.two li strong{color:var(--text)}
+.new .card h3{font-size:16px}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps .card{position:relative;padding-top:26px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+.support{text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:34px 24px;max-width:720px;margin:0 auto}
+.support h2{margin-bottom:6px}
+.support p{color:var(--muted);margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted);text-decoration:underline}
+.sm{font-size:13px;color:var(--muted)}
+.menu{max-width:400px;margin:40px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:8px;font-size:14px}
+.menu div{padding:5px 12px;border-radius:6px;white-space:nowrap}
+.menu .h{color:var(--muted);font-weight:600}
+.menu .on{background:var(--accent);color:#fff}
+.menu .off{color:var(--muted);opacity:.6}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+.icons{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.icons figure{margin:0;text-align:center;color:var(--muted);font-size:14px}
+.icons img{width:128px;height:128px;display:block;margin-bottom:6px}
+.other{display:flex;gap:18px;align-items:center;max-width:720px;margin:0 auto}
+.other img{width:72px;height:72px;border-radius:16px}
+.other h3{margin:0 0 4px}
+.other p{margin:0;color:var(--muted)}
+.shots{display:grid;gap:24px;grid-template-columns:1fr 1fr;max-width:900px;margin:36px auto 0}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+.shots img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.cmpwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="{{BASE}}brand/AkhethLogo.png" alt="">
+    <span class="brand">AKHETH</span>
+    <nav>
+      <a class="nl" href="#funcoes"><span data-pt>Funcionalidades</span><span data-en>Features</span></a>
+      <a class="nl" href="#porque"><span data-pt>Porquê o Akheth</span><span data-en>Why Akheth</span></a>
+      <a class="nl" href="#instalar"><span data-pt>Instalar</span><span data-en>Install</span></a>
+      <a href="https://github.com/LestatPirate/akheth">GitHub</a>
+      <span class="lang"><a href="{{HREF_PT}}" class="{{ON_PT}}" hreflang="pt" onclick="keep('pt')">PT</a><a href="{{HREF_EN}}" class="{{ON_EN}}" hreflang="en" onclick="keep('en')">EN</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <img class="logo" src="{{BASE}}brand/AkhethLogo.png" alt="Akheth">
+  <h1>A K H E T H</h1>
+  <p class="tag"><span data-pt>Discos do Windows, prontos para escrita no Mac.</span><span data-en>Windows drives, ready to write on the Mac.</span></p>
+  <p class="sub">
+    <span data-pt>O macOS lê discos NTFS mas não escreve neles. Com o Akheth, ligas a pen ou o disco e escreves: sem senha a cada disco, sem Terminal, sem extensão de kernel. Gratuito e livre (MIT).</span><span data-en>macOS reads NTFS drives but cannot write to them. With Akheth, you plug in the USB stick or drive and write: no password for every drive, no Terminal, no kernel extension. Free and open source (MIT).</span>
+  </p>
+  <div class="cta">
+    <a class="btn primary" href="{{ZIP}}">⬇︎ <span data-pt>Descarregar para macOS</span><span data-en>Download for macOS</span></a>
+    <a class="btn" href="https://github.com/LestatPirate/akheth"><span data-pt>Código no GitHub</span><span data-en>Source on GitHub</span></a>
+    <a class="btn paypal" href="https://paypal.me/lestat013">♥ <span data-pt>Apoiar no PayPal</span><span data-en>Support on PayPal</span></a>
+  </div>
+  <p class="note"><span data-pt>macOS 15.4 ou posterior · Apple Silicon e Intel · versão {{VERSION}} · <a href="https://github.com/LestatPirate/akheth/releases">todas as versões</a></span><span data-en>macOS 15.4 or later · Apple Silicon and Intel · version {{VERSION}} · <a href="https://github.com/LestatPirate/akheth/releases">all releases</a></span></p>
+  <div class="menu">
+    <div class="h">Akheth</div>
+    <div>💽 &nbsp;PENDRIVE &nbsp;<span class="sm">· 32 GB · <span data-pt>Leitura e escrita</span><span data-en>Read and write</span></span></div>
+    <div>💽 &nbsp;BACKUP &nbsp;<span class="sm">· 1 TB · <span data-pt>Leitura e escrita</span><span data-en>Read and write</span></span></div>
+    <hr>
+    <div><span data-pt>Formatar…</span><span data-en>Format…</span> &nbsp;&nbsp; <span data-pt>Estado…</span><span data-en>Status…</span></div>
+  </div>
+  <p class="note"><span data-pt>Ilustração do menu. A interface da app está em português.</span><span data-en>Illustration of the menu. The app's interface is in Portuguese.</span></p>
+</div>
+
+<section class="one" id="funcoes">
+  <div class="wrap">
+    <h2><span data-pt>O que faz</span><span data-en>What it does</span></h2>
+    <p class="lead"><span data-pt>Tudo o que precisas para usar discos do Windows no Mac, numa app da barra de menus.</span><span data-en>Everything you need to use Windows drives on the Mac, in one menu bar app.</span></p>
+    <div class="grid">
+      <div class="card"><div class="ic">⚡️</div><h3><span data-pt>Escrita automática</span><span data-en>Automatic write access</span></h3><p><span data-pt>Ligas o disco e ele aparece no Finder em leitura e escrita. Sem botão para carregar e sem senha a cada disco.</span><span data-en>Plug in the drive and it shows up in the Finder, read and write. No button to press and no password for each drive.</span></p></div>
+      <div class="card"><div class="ic">🧭</div><h3><span data-pt>Instalação guiada</span><span data-en>Guided setup</span></h3><p><span data-pt>Um assistente descarrega o macFUSE da página oficial, mostra onde autorizar a extensão e conclui tudo. Sem Terminal nem Homebrew.</span><span data-en>An assistant downloads macFUSE from its official page, shows where to allow the extension and finishes everything. No Terminal, no Homebrew.</span></p></div>
+      <div class="card"><div class="ic">🧹</div><h3><span data-pt>Formatar</span><span data-en>Format</span></h3><p><span data-pt>Em NTFS, exFAT, FAT32, APFS ou Mac OS Expandido, a partir do menu.</span><span data-en>As NTFS, exFAT, FAT32, APFS or Mac OS Extended, from the menu.</span></p></div>
+      <div class="card"><div class="ic">🩺</div><h3><span data-pt>Verificar e reparar</span><span data-en>Check and repair</span></h3><p><span data-pt>Corrige um NTFS com erros, ou retirado sem ejetar, e volta a pô-lo em escrita.</span><span data-en>Fixes an NTFS volume with errors, or one pulled out without ejecting, and puts it back in write mode.</span></p></div>
+      <div class="card"><div class="ic">🏷️</div><h3><span data-pt>Etiquetas do Finder</span><span data-en>Finder tags</span></h3><p><span data-pt>Etiquetas, cores e outros atributos do macOS ficam guardados no próprio disco NTFS.</span><span data-en>Tags, colours and other macOS attributes are stored on the NTFS drive itself.</span></p></div>
+      <div class="card"><div class="ic">🛡️</div><h3><span data-pt>Cuidado com os teus dados</span><span data-en>Careful with your data</span></h3><p><span data-pt>Espera que a escrita acabe antes de ejetar, nunca monta o mesmo disco duas vezes e limpa o que fica se arrancares um disco sem o ejetar.</span><span data-en>Waits for writes to finish before ejecting, never mounts the same drive twice, and cleans up if you pull a drive without ejecting it.</span></p></div>
+      <div class="card"><div class="ic">🔄</div><h3><span data-pt>Sempre a postos</span><span data-en>Always ready</span></h3><p><span data-pt>Arranca com o Mac e procura versões novas do Akheth e do macFUSE a cada abertura.</span><span data-en>Starts with the Mac and looks for new versions of Akheth and macFUSE each time it opens.</span></p></div>
+      <div class="card"><div class="ic">🧩</div><h3><span data-pt>Sem extensão de kernel</span><span data-en>No kernel extension</span></h3><p><span data-pt>Usa o FSKit da Apple através do macFUSE. Não é preciso baixar a segurança do Mac.</span><span data-en>Uses Apple's FSKit through macFUSE. There is no need to lower the Mac's security.</span></p></div>
+    </div>
+    <div class="shots">
+      <img src="{{BASE}}shots/assistente-macfuse.png" alt="">
+      <img src="{{BASE}}shots/assistente-pronto.png" alt="">
+    </div>
+    <p class="sm" style="text-align:center;margin-top:12px"><span data-pt>O assistente, a descarregar o macFUSE e com tudo pronto.</span><span data-en>The assistant, downloading macFUSE and with everything ready.</span></p>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="wrap">
+    <h2><span data-pt>Porquê o Akheth</span><span data-en>Why Akheth</span></h2>
+    <p class="lead"><span data-pt>As apps conhecidas ou são pagas, ou pedem o Terminal. O Akheth é gratuito e faz o trabalho sozinho.</span><span data-en>The well-known apps are either paid or need the Terminal. Akheth is free and does the work on its own.</span></p>
+    <div class="cmpwrap">
+    <table class="cmp">
+      <tr><th></th><th>Akheth</th><th><span data-pt>Apps pagas</span><span data-en>Paid apps</span><br><span class="sm">Tuxera, Paragon, iBoysoft</span></th><th><span data-pt>Soluções gratuitas</span><span data-en>Free options</span><br><span class="sm"><span data-pt>ntfs-3g pelo Terminal, Mounty</span><span data-en>ntfs-3g from the Terminal, Mounty</span></span></th></tr>
+      <tr><td><strong><span data-pt>Preço</span><span data-en>Price</span></strong></td><td class="me"><span data-pt>Gratuito</span><span data-en>Free</span></td><td><span data-pt>Licença ou subscrição</span><span data-en>Licence or subscription</span></td><td><span data-pt>Gratuito</span><span data-en>Free</span></td></tr>
+      <tr><td><strong><span data-pt>Código</span><span data-en>Code</span></strong></td><td class="me"><span data-pt>Aberto (MIT)</span><span data-en>Open (MIT)</span></td><td><span data-pt>Fechado</span><span data-en>Closed</span></td><td><span data-pt>Aberto</span><span data-en>Open</span></td></tr>
+      <tr><td><strong><span data-pt>Instalação</span><span data-en>Setup</span></strong></td><td class="me"><span data-pt>Assistente, um clique por passo</span><span data-en>Assistant, one click per step</span></td><td><span data-pt>Instalador próprio</span><span data-en>Own installer</span></td><td><span data-pt>Terminal e Homebrew</span><span data-en>Terminal and Homebrew</span></td></tr>
+      <tr><td><strong><span data-pt>Ao ligar um disco</span><span data-en>When a drive is plugged in</span></strong></td><td class="me"><span data-pt>Pronto para escrita, sem senha</span><span data-en>Ready to write, no password</span></td><td><span data-pt>Pronto para escrita</span><span data-en>Ready to write</span></td><td><span data-pt>Montar à mão ou com senha</span><span data-en>Mount by hand or with a password</span></td></tr>
+      <tr><td><strong><span data-pt>Formatar e reparar</span><span data-en>Format and repair</span></strong></td><td class="me"><span data-pt>Sim</span><span data-en>Yes</span></td><td><span data-pt>Sim</span><span data-en>Yes</span></td><td><span data-pt>Pelo Terminal</span><span data-en>From the Terminal</span></td></tr>
+      <tr><td><strong><span data-pt>Extensão de kernel</span><span data-en>Kernel extension</span></strong></td><td class="me"><span data-pt>Não (FSKit)</span><span data-en>No (FSKit)</span></td><td><span data-pt>Depende da app e da versão</span><span data-en>Depends on the app and version</span></td><td><span data-pt>Não (macFUSE)</span><span data-en>No (macFUSE)</span></td></tr>
+    </table>
+    </div>
+    <p class="sm" style="text-align:center;margin-top:18px;max-width:760px;margin-left:auto;margin-right:auto"><span data-pt>As apps pagas usam controladores próprios, em geral mais rápidos, e têm suporte comercial. O Akheth usa o motor livre ntfs-3g, o mesmo que a Tuxera publica em código aberto: mais do que suficiente para pens e discos do dia a dia, e não custa nada.</span><span data-en>The paid apps use their own drivers, usually faster, and come with commercial support. Akheth uses the free ntfs-3g engine, the one Tuxera publishes as open source: more than enough for everyday USB sticks and drives, and it costs nothing.</span></p>
+  </div>
+</section>
+
+<section class="one" id="instalar">
+  <div class="wrap">
+    <h2><span data-pt>Instalar</span><span data-en>Install</span></h2>
+    <p class="lead"><span data-pt>macOS 15.4 ou posterior, Apple Silicon e Intel. A senha é pedida só durante a instalação.</span><span data-en>macOS 15.4 or later, Apple Silicon and Intel. The password is only asked during setup.</span></p>
+    <div class="steps">
+      <div class="card"><h3><span data-pt>Descarregar</span><span data-en>Download</span></h3><p><span data-pt>Descarrega <a href="{{ZIP}}"><code>Akheth-{{VERSION}}.dmg</code></a>, abre-o e arrasta o Akheth para Aplicações.</span><span data-en>Download <a href="{{ZIP}}"><code>Akheth-{{VERSION}}.dmg</code></a>, open it and drag Akheth to Applications.</span></p></div>
+      <div class="card"><h3><span data-pt>Primeira abertura</span><span data-en>First launch</span></h3><p><span data-pt>A app não está notarizada: o macOS mostra «Akheth não aberto». Clica OK e vai a Definições do Sistema → Privacidade e Segurança → Segurança → <strong>Abrir mesmo assim</strong>.</span><span data-en>The app is not notarized: macOS shows “Akheth Not Opened”. Click Done, go to System Settings → Privacy &amp; Security → Security → <strong>Open Anyway</strong>.</span></p></div>
+      <div class="card"><h3><span data-pt>Assistente</span><span data-en>Assistant</span></h3><p><span data-pt>Instala o macFUSE, ajuda a ligar a extensão nas Definições (às vezes com um reinício) e instala a preparação automática.</span><span data-en>It installs macFUSE, helps you turn on its extension in Settings (sometimes with a restart) and installs automatic preparation.</span></p></div>
+      <div class="card"><h3><span data-pt>Ligar um disco</span><span data-en>Plug in a drive</span></h3><p><span data-pt>Na primeira vez, o macOS pergunta se o Akheth pode aceder a volumes amovíveis: <strong>Permitir</strong>. Depois, cada disco fica pronto sozinho.</span><span data-en>The first time, macOS asks whether Akheth may access removable volumes: <strong>Allow</strong>. After that, every drive is ready on its own.</span></p></div>
+    </div>
+    <p class="sm" style="text-align:center;margin-top:18px"><span data-pt>Desinstalar: Estado… → Desinstalar… O macFUSE fica, porque outras apps podem usá-lo.</span><span data-en>Uninstall: Estado… (Status) → Desinstalar… (Uninstall). macFUSE stays, because other apps may use it.</span></p>
+    <p class="sm" style="text-align:center"><span data-pt>Limitações: discos com BitLocker não são suportados; um Windows hibernado ou com «Arranque rápido» deixa o disco só em leitura, para não perder dados.</span><span data-en>Limitations: BitLocker drives are not supported; a hibernated Windows, or one with “Fast Startup”, leaves the drive read-only so no data is lost.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="display:grid;gap:16px">
+    <div class="card other">
+      <img src="https://lestatpirate.github.io/toth/brand/TothLogo.png" alt="Toth">
+      <div>
+        <h3><span data-pt>Do mesmo autor: Toth</span><span data-en>By the same author: Toth</span></h3>
+        <p><span data-pt>Captura, anota, grava e edita o ecrã no Mac, numa só app, gratuita e livre. <a href="https://lestatpirate.github.io/toth/pt/">Conhecer o Toth</a></span><span data-en>Capture, annotate, record and edit your screen on the Mac, in one free, open-source app. <a href="https://lestatpirate.github.io/toth/">Meet Toth</a></span></p>
+      </div>
+    </div>
+    <div class="card other">
+      <img src="https://lestatpirate.github.io/udjath/brand/UdjathLogo.png" alt="Udjath">
+      <div>
+        <h3><span data-pt>Do mesmo autor: Udjath</span><span data-en>By the same author: Udjath</span></h3>
+        <p><span data-pt>Muda a resolução do ecrã no Mac a partir da barra de menu, incluindo ultrawide, com reversão automática. <a href="https://lestatpirate.github.io/udjath/pt/">Conhecer o Udjath</a></span><span data-en>Switch your Mac's display resolution from the menu bar, ultrawide included, with automatic revert. <a href="https://lestatpirate.github.io/udjath/">Meet Udjath</a></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="support">
+      <h2>☕ <span data-pt>Gostaste do Akheth?</span><span data-en>Enjoying Akheth?</span></h2>
+      <p><span data-pt>O projeto é gratuito e livre, e vai continuar a sê-lo. Se quiseres ajudar a mantê-lo, podes apoiar de forma voluntária. Nada na app depende disso.</span><span data-en>The project is free and open, and will stay that way. If you would like to help keep it going, you can support it voluntarily. Nothing in the app depends on it.</span></p>
+      <a class="btn paypal" href="https://paypal.me/lestat013">♥ <span data-pt>Apoiar no PayPal</span><span data-en>Support on PayPal</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Alex Felizardo · <a href="https://github.com/LestatPirate/akheth/blob/main/LICENSE">MIT</a> · <a href="https://github.com/LestatPirate/akheth/blob/main/THIRD_PARTY_NOTICES.md"><span data-pt>Software de terceiros</span><span data-en>Third-party software</span></a> · <a href="https://github.com/LestatPirate/akheth/blob/main/TRADEMARKS.md"><span data-pt>Marcas</span><span data-en>Trademarks</span></a></p>
+    <p><span data-pt>Na mitologia egípcia, o akhet é o horizonte, onde o sol passa de um mundo para o outro. O Akheth liga dois mundos: o Mac e o Windows.</span><span data-en>In Egyptian mythology, the akhet is the horizon, where the sun passes from one world to the other. Akheth connects two worlds: the Mac and Windows.</span></p>
+  </div>
+</footer>
+
+<script>
+function keep(l){try{localStorage.setItem('akheth-lang',l)}catch(e){}}
+{{REDIRECT}}
+</script>
+</body>
+</html>
