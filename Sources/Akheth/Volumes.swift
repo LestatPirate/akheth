@@ -103,7 +103,16 @@ struct Volume: Identifiable, Equatable {
     private func freeMountPoint(_ name: String) -> String {
         let base = "/Volumes/" + Self.safeName(name)
         let busy = Set(mounts().map(\.on))
-        func free(_ p: String) -> Bool { !busy.contains(p) && !FileManager.default.fileExists(atPath: p) }
+        func free(_ p: String) -> Bool {
+            guard !busy.contains(p) else { return false }
+            // Uma pasta vazia, nossa e sem nada montado é o que fica de uma montagem interrompida (disco arrancado):
+            // o rmdir só apaga pastas vazias, por isso nunca leva ficheiros.
+            var st = stat()
+            if lstat(p, &st) == 0, st.st_mode & S_IFMT == S_IFDIR, st.st_uid == getuid(), rmdir(p) == 0 {
+                Log.note("pasta vazia \(p) reaproveitada")
+            }
+            return !FileManager.default.fileExists(atPath: p)
+        }
         if free(base) { return base }
         return (1...99).map { "\(base) \($0)" }.first(where: free) ?? base + " " + UUID().uuidString
     }
