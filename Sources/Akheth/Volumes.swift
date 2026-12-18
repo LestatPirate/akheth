@@ -88,6 +88,7 @@ struct Volume: Identifiable, Equatable {
         }
         for var v in list where v.isImage { apply(&v); if v.mountPoint != nil || busy.contains(v.id) { out.append(v) } }
         list = out.sorted { $0.id < $1.id }
+        if let e = errorID, !out.contains(where: { $0.id == e }), !busy.contains(e) { error = nil; errorID = nil }
         autoPrepare(out)
     }
 
@@ -122,10 +123,17 @@ struct Volume: Identifiable, Equatable {
         }
     }
 
+    /// O disco desapareceu a meio (retirado, ou um hub USB que se desligou): não é um erro a mostrar.
+    private struct Vanished: Error {}
+    /// Disco a que se refere o erro mostrado: se o disco sair, o erro deixa de fazer sentido e desaparece.
+    private var errorID: String?
+
     private func perform(_ id: String, _ work: () async throws -> Void) async {
         guard !busy.contains(id) else { return }
-        busy.insert(id); error = nil
-        do { try await work() } catch { self.error = error.localizedDescription; Log.note("\(id): \(error.localizedDescription)") }
+        busy.insert(id); error = nil; errorID = nil
+        do { try await work() }
+        catch is Vanished { Log.note("\(id) desapareceu antes de ficar pronto (desligado ou hub reiniciado); nada a fazer") }
+        catch { self.error = error.localizedDescription; errorID = id; Log.note("\(id): \(error.localizedDescription)") }
         busy.remove(id)
         refresh()
     }
@@ -283,11 +291,17 @@ struct Volume: Identifiable, Equatable {
             // O ajudante cria a autorização quando o disco aparece; a app pode chegar primeiro. Sem ela, o macOS pediria a senha.
             if Helper.installed {
                 var ok = false
-                for _ in 0..<40 { if await Helper.ready(v.id) { ok = true; break }; try? await Task.sleep(for: .milliseconds(250)) }
+                for _ in 0..<40 {
+                    if await Helper.ready(v.id) { ok = true; break }
+                    if gone(v.id) { throw Vanished() }
+                    try? await Task.sleep(for: .milliseconds(250))
+                }
                 if !ok { Log.note("sem autorização para \(v.id) ao fim de 10 s") }
             }
+            if gone(v.id) { throw Vanished() }
             let fd: Int32
             do { fd = try await Shell.authopen(v.id) } catch {
+                if gone(v.id) { throw Vanished() }
                 await giveBack(v.id)
                 throw error.localizedDescription == "BLOCKED" ? ShellError(message: Self.blocked) : error
             }
@@ -311,17 +325,23 @@ struct Volume: Identifiable, Equatable {
                 throw ShellError(message: Self.friendly((try? String(contentsOfFile: log, encoding: .utf8)) ?? ""))
             }
             ours[v.id] = mp; Log.note("\(v.id) montado em escrita em \(mp)")
-            try await appear(mp)
+            try await appear(mp, of: v.id)
         }
     }
 
     /// O FSKit demora uns segundos a mostrar a montagem depois de o ntfs-3g ir para segundo plano.
-    private func appear(_ mp: String) async throws {
-        for _ in 0..<60 {
+    /// Pode demorar mais, por exemplo na primeira montagem depois de atualizar o macOS (o macFUSE volta a registar a extensão).
+    /// Enquanto o motor estiver vivo e com o disco aberto, espera-se; a montagem acaba por aparecer.
+    private func appear(_ mp: String, of dev: String) async throws {
+        for i in 0..<180 {
             if mounts().contains(where: { $0.on == mp && $0.type.contains("fuse") }) { return }
+            if gone(dev) { throw Vanished() }
+            if i % 10 == 9, Self.engines(holding: dev).isEmpty {
+                throw ShellError(message: "O motor NTFS parou antes de montar «\((mp as NSString).lastPathComponent)». Desliga o disco e volta a ligá-lo.")
+            }
             try? await Task.sleep(for: .milliseconds(500))
         }
-        throw ShellError(message: "O disco não apareceu montado. Ejeta-o, desliga-o e volta a ligá-lo.")
+        Log.note("\(dev): a montagem ainda não apareceu ao fim de 90 s; o motor continua a trabalhar")
     }
 
     /// Só é seguro retirar ou apagar o disco depois de o motor fechar o dispositivo (acabou de gravar).
