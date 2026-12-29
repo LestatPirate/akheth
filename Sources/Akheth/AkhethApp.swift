@@ -52,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
             .contains(where: { $0 != me && !$0.isTerminated }) { NSApp.terminate(nil); return }
         LoginItem.ensureDefault()
+        AppIcon.shared.apply()
         Task { @MainActor in
             Self.volumes.start()
             await Self.deps.checkLocal()
@@ -95,21 +96,15 @@ enum LoginItem {
 struct AkhethApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     var body: some Scene {
-        MenuBarExtra { MenuView(deps: AppDelegate.deps, volumes: AppDelegate.volumes) } label: { Image(nsImage: Glyph.menuBar) }
+        MenuBarExtra { MenuView(deps: AppDelegate.deps, volumes: AppDelegate.volumes) } label: { MenuBarGlyph() }
             .menuBarExtraStyle(.window)
     }
 }
 
-enum Glyph {
-    /// O próprio ícone da app, a cores, um pouco ampliado para encher a altura da barra.
-    static let menuBar: NSImage = {
-        let src = NSImage(named: "Akheth") ?? NSApplication.shared.applicationIconImage ?? NSImage()
-        let i = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { r in
-            src.draw(in: r.insetBy(dx: -2, dy: -2)); return true
-        }
-        i.accessibilityDescription = "Akheth"
-        return i
-    }()
+/// Ícone da barra de menus: o ícone da app escolhido.
+struct MenuBarGlyph: View {
+    @ObservedObject var icons = AppIcon.shared
+    var body: some View { Image(nsImage: icons.menuBar) }
 }
 
 struct MenuView: View {
@@ -130,6 +125,7 @@ struct MenuView: View {
             HStack {
                 Button("Formatar…") { AppDelegate.showFormat() }
                 Button("Estado…") { AppDelegate.showSetup(); Task { await deps.checkAll() } }
+                IconMenu()
                 Spacer()
                 Button("Sair") { NSApp.terminate(nil) }
             }

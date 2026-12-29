@@ -33,6 +33,7 @@ import AppKit
         let fm = FileManager.default
         if let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
         try? fm.removeItem(at: fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("io.github.lestatpirate.akheth"))
+        try? fm.removeItem(at: AppIcon.customURL.deletingLastPathComponent())
         try? fm.removeItem(atPath: Log.path); try? fm.removeItem(atPath: Log.path + ".old")
         let trashed = (try? await NSWorkspace.shared.recycle([Bundle.main.bundleURL])) != nil
 

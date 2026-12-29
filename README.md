@@ -38,6 +38,7 @@ O macOS lê discos NTFS, o formato do Windows, mas não escreve neles. O Akheth 
 - **Etiquetas e cores do Finder** guardadas no próprio disco NTFS.
 - **Seguro ao desligar.** O Akheth espera que a escrita termine antes de ejetar. Se arrancares um disco sem o ejetar, ele limpa a montagem que ficou para trás. Nunca monta o mesmo disco duas vezes.
 - **Arranca com o Mac** e, a cada abertura, procura versões novas do Akheth e do macFUSE.
+- **Ícone à escolha** no menu **Ícone**: o plano, o relevo em pedra ou uma imagem tua. Muda também o ícone da barra de menus.
 - **Desinstalar** pela própria app, que tira o que instalou. O macFUSE fica, porque outras apps podem usá-lo.
 
 ### Porquê o Akheth
@@ -102,6 +103,7 @@ macOS can read NTFS drives, the Windows format, but it cannot write to them. Akh
 - **Finder tags and colours** stored on the NTFS drive itself.
 - **Safe unplugging.** Akheth waits for writes to finish before ejecting. If you pull a drive without ejecting it, it cleans up the mount left behind. It never mounts the same drive twice.
 - **Starts with the Mac** and, each time it opens, looks for new versions of Akheth and macFUSE.
+- **Your choice of icon** in the **Ícone** menu: the flat one, the stone relief or an image of your own. It also changes the menu bar icon.
 - **Uninstall** from the app itself, which removes what it installed. macFUSE stays, because other apps may use it.
 
 ### Why Akheth

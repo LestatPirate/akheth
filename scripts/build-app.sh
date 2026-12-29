@@ -3,7 +3,7 @@
 # Gera dist/Akheth.app e dist/Akheth-<versão>.dmg. Assinatura ad hoc, salvo se SIGN_IDENTITY estiver definida.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-0.1.1}"; BUILD="${BUILD:-1}"; SIGN="${SIGN_IDENTITY:-}"
+VERSION="${VERSION:-0.1.2}"; BUILD="${BUILD:-1}"; SIGN="${SIGN_IDENTITY:-}"
 # Identidade estável: o macOS lembra as permissões (por exemplo, acesso a volumes amovíveis) entre versões.
 # Por omissão, a local «Akheth Release Signing» (porta-chaves próprio, fora do repositório; cópia em ~/.akheth-signing); senão ad hoc.
 KC_ARGS=()
@@ -17,11 +17,12 @@ fi
 echo "==> Assinatura: ${SIGN/#-/ad hoc}"
 APP=dist/Akheth.app
 [ -x engine/ntfs-3g ] && [ -x engine/ntfsfix ] || ./scripts/build-engine.sh
-[ -f Resources/Akheth.icns ] || swift scripts/make-icons.swift
+[ -f Resources/Akheth.icns ] && [ -f icons/AppIcon-Plano.png ] || swift scripts/make-icons.swift
 swift build -c release --arch arm64 --arch x86_64
 BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Akheth"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/engine"
 cp "$BIN" "$APP/Contents/MacOS/"; cp Resources/Akheth.icns LICENSE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
+mkdir -p "$APP/Contents/Resources/icons"; cp icons/AppIcon-Plano.png icons/AppIcon-Relevo.png "$APP/Contents/Resources/icons/"
 cp engine/{ntfs-3g,ntfs-3g.probe,mkntfs,ntfsfix,COPYING,SOURCE.txt} "$APP/Contents/Resources/engine/"
 cat > "$APP/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
