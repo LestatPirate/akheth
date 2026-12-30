@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-pt>Akheth — Escrever em discos NTFS no Mac, sem senha a cada disco (gratuito e livre)</title>
-<title data-en>Akheth — Write to NTFS drives on the Mac, no password for every drive (free, open source)</title>
-<meta name="description" content="Akheth: app gratuita e de código aberto para macOS que deixa pens e discos NTFS do Windows prontos para escrita assim que os ligas. Assistente instala o macFUSE, formata, repara e guarda etiquetas do Finder. Alternativa livre ao Tuxera e ao Paragon." data-pt>
-<meta name="description" content="Akheth is a free, open-source macOS app that makes Windows NTFS USB sticks and drives writable as soon as you plug them in. A guided assistant installs macFUSE; it formats, repairs and keeps Finder tags. A free alternative to Tuxera and Paragon." data-en>
+<title data-pt>Akheth NTFS — Escrever em discos NTFS no Mac, sem senha a cada disco (gratuito e livre)</title>
+<title data-en>Akheth NTFS — Write to NTFS drives on the Mac, no password for every drive (free, open source)</title>
+<meta name="description" content="Akheth NTFS: app gratuita e de código aberto para macOS que deixa pens e discos NTFS do Windows prontos para escrita assim que os ligas. Assistente instala o macFUSE, formata, repara e guarda etiquetas do Finder. Alternativa livre ao Tuxera e ao Paragon." data-pt>
+<meta name="description" content="Akheth NTFS is a free, open-source macOS app that makes Windows NTFS USB sticks and drives writable as soon as you plug them in. A guided assistant installs macFUSE; it formats, repairs and keeps Finder tags. A free alternative to Tuxera and Paragon." data-en>
 <link rel="canonical" href="{{SELF}}">
 <link rel="alternate" hreflang="en" href="{{URL_EN}}">
 <link rel="alternate" hreflang="pt" href="{{URL_PT}}">
@@ -14,14 +14,14 @@
 <link rel="icon" href="{{BASE}}brand/AkhethLogo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{SELF}}">
-<meta property="og:title" content="Akheth — discos do Windows, prontos para escrita no Mac" data-pt>
-<meta property="og:title" content="Akheth — Windows drives, ready to write on the Mac" data-en>
+<meta property="og:title" content="Akheth NTFS — discos do Windows, prontos para escrita no Mac" data-pt>
+<meta property="og:title" content="Akheth NTFS — Windows drives, ready to write on the Mac" data-en>
 <meta property="og:description" content="Liga o disco NTFS e escreve. Sem senha a cada disco, sem Terminal, sem extensão de kernel. Gratuito (MIT)." data-pt>
 <meta property="og:description" content="Plug in the NTFS drive and write. No password for every drive, no Terminal, no kernel extension. Free (MIT)." data-en>
 <meta property="og:image" content="https://lestatpirate.github.io/akheth/brand/AkhethLogo.png">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Akheth","operatingSystem":"macOS 15.4+","applicationCategory":"UtilitiesApplication","softwareVersion":"{{VERSION}}","url":"{{SELF}}","downloadUrl":"{{ZIP}}","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Alex Felizardo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Akheth NTFS","operatingSystem":"macOS 15.4+","applicationCategory":"UtilitiesApplication","softwareVersion":"{{VERSION}}","url":"{{SELF}}","downloadUrl":"{{ZIP}}","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Alex Felizardo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 :root{
@@ -125,7 +125,7 @@ table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font
 <header class="top">
   <div class="wrap">
     <img src="{{BASE}}brand/AkhethLogo.png" alt="">
-    <span class="brand">AKHETH</span>
+    <span class="brand">AKHETH NTFS</span>
     <nav>
       <a class="nl" href="#funcoes"><span data-pt>Funcionalidades</span><span data-en>Features</span></a>
       <a class="nl" href="#porque"><span data-pt>Porquê o Akheth</span><span data-en>Why Akheth</span></a>
@@ -138,8 +138,9 @@ table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font
 
 <main>
 <div class="hero wrap">
-  <img class="logo" src="{{BASE}}brand/AkhethLogo.png" alt="Akheth">
-  <h1>A K H E T H</h1>
+  <img class="logo" src="{{BASE}}brand/AkhethLogo.png" alt="Akheth NTFS" style="box-shadow:none;border-radius:0">
+  <h1 style="margin-bottom:0">A K H E T H</h1>
+  <p style="margin:0 0 16px;font-size:clamp(16px,2.4vw,24px);font-weight:700;letter-spacing:.55em;color:var(--accent)">N T F S</p>
   <p class="tag"><span data-pt>Discos do Windows, prontos para escrita no Mac.</span><span data-en>Windows drives, ready to write on the Mac.</span></p>
   <p class="sub">
     <span data-pt>O macOS lê discos NTFS mas não escreve neles. Com o Akheth, ligas a pen ou o disco e escreves: sem senha a cada disco, sem Terminal, sem extensão de kernel. Gratuito e livre (MIT).</span><span data-en>macOS reads NTFS drives but cannot write to them. With Akheth, you plug in the USB stick or drive and write: no password for every drive, no Terminal, no kernel extension. Free and open source (MIT).</span>
@@ -151,7 +152,7 @@ table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font
   </div>
   <p class="note"><span data-pt>macOS 15.4 ou posterior · Apple Silicon e Intel · versão {{VERSION}} · <a href="https://github.com/LestatPirate/akheth/releases">todas as versões</a></span><span data-en>macOS 15.4 or later · Apple Silicon and Intel · version {{VERSION}} · <a href="https://github.com/LestatPirate/akheth/releases">all releases</a></span></p>
   <div class="menu">
-    <div class="h">Akheth</div>
+    <div class="h">Akheth NTFS</div>
     <div>💽 &nbsp;PENDRIVE &nbsp;<span class="sm">· 32 GB · <span data-pt>Leitura e escrita</span><span data-en>Read and write</span></span></div>
     <div>💽 &nbsp;BACKUP &nbsp;<span class="sm">· 1 TB · <span data-pt>Leitura e escrita</span><span data-en>Read and write</span></span></div>
     <hr>
@@ -185,7 +186,7 @@ table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font
 
 <section id="porque">
   <div class="wrap">
-    <h2><span data-pt>Porquê o Akheth</span><span data-en>Why Akheth</span></h2>
+    <h2><span data-pt>Porquê o Akheth NTFS</span><span data-en>Why Akheth NTFS</span></h2>
     <p class="lead"><span data-pt>As apps conhecidas ou são pagas, ou pedem o Terminal. O Akheth é gratuito e faz o trabalho sozinho.</span><span data-en>The well-known apps are either paid or need the Terminal. Akheth is free and does the work on its own.</span></p>
     <div class="cmpwrap">
     <table class="cmp">
@@ -239,7 +240,7 @@ table.cmp td.me{background:color-mix(in srgb,var(--accent) 12%,transparent);font
 <section style="padding-top:0">
   <div class="wrap">
     <div class="support">
-      <h2>☕ <span data-pt>Gostaste do Akheth?</span><span data-en>Enjoying Akheth?</span></h2>
+      <h2>☕ <span data-pt>Gostaste do Akheth NTFS?</span><span data-en>Enjoying Akheth NTFS?</span></h2>
       <p><span data-pt>O projeto é gratuito e livre, e vai continuar a sê-lo. Se quiseres ajudar a mantê-lo, podes apoiar de forma voluntária. Nada na app depende disso.</span><span data-en>The project is free and open, and will stay that way. If you would like to help keep it going, you can support it voluntarily. Nothing in the app depends on it.</span></p>
       <a class="btn paypal" href="https://paypal.me/lestat013">♥ <span data-pt>Apoiar no PayPal</span><span data-en>Support on PayPal</span></a>
     </div>

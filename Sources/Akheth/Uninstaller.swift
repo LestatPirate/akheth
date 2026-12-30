@@ -8,7 +8,7 @@ import AppKit
     static func confirmAndRun() {
         NSApp.activate(ignoringOtherApps: true)
         let a = NSAlert()
-        a.messageText = "Desinstalar o Akheth?"
+        a.messageText = "Desinstalar o Akheth NTFS?"
         a.informativeText = """
         Os discos NTFS ligados ficam só para leitura, o ajudante sai do sistema (o macOS pede a tua senha) \
         e o Akheth vai para o Lixo. Os teus discos e ficheiros não são alterados.
@@ -38,7 +38,7 @@ import AppKit
         let trashed = (try? await NSWorkspace.shared.recycle([Bundle.main.bundleURL])) != nil
 
         let done = NSAlert()
-        done.messageText = "O Akheth foi desinstalado"
+        done.messageText = "O Akheth NTFS foi desinstalado"
         done.informativeText = trashed ? "Obrigado por o teres usado." : "Falta só arrastar o Akheth das Aplicações para o Lixo."
         done.runModal()
         NSApp.terminate(nil)
@@ -46,7 +46,7 @@ import AppKit
 
     private static func fail(_ message: String) {
         let a = NSAlert()
-        a.messageText = "O Akheth não foi desinstalado"
+        a.messageText = "O Akheth NTFS não foi desinstalado"
         a.informativeText = message
         a.runModal()
     }

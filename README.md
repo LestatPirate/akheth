@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/brand/AkhethLogo.png" alt="Akheth" width="120">
+<img src="docs/brand/AkhethLogo.png" alt="Akheth NTFS" width="120">
 
-# A K H E T H
+# A K H E T H &nbsp; N T F S
 
 ### Discos do Windows (NTFS), prontos para escrita no Mac.
 *Windows (NTFS) drives, ready to write on the Mac.*
@@ -25,7 +25,7 @@
 
 ## Português
 
-O macOS lê discos NTFS, o formato do Windows, mas não escreve neles. O Akheth é uma app de barra de menus que trata disso: quando ligas uma pen ou um disco externo NTFS, ele fica pronto para leitura e escrita, sozinho e sem pedir a senha.
+O macOS lê discos NTFS, o formato do Windows, mas não escreve neles. O **Akheth NTFS** é uma app de barra de menus que trata disso: quando ligas uma pen ou um disco externo NTFS, ele fica pronto para leitura e escrita, sozinho e sem pedir a senha.
 
 *Akheth* vem de *akhet*, o horizonte na mitologia egípcia, onde o sol passa de um mundo para o outro. O ícone mostra esses dois mundos: o Mac e o Windows.
 
@@ -41,7 +41,7 @@ O macOS lê discos NTFS, o formato do Windows, mas não escreve neles. O Akheth 
 - **Ícone à escolha** no menu **Ícone**: o plano, o relevo em pedra ou uma imagem tua. Muda também o ícone da barra de menus.
 - **Desinstalar** pela própria app, que tira o que instalou. O macFUSE fica, porque outras apps podem usá-lo.
 
-### Porquê o Akheth
+### Porquê o Akheth NTFS
 
 | | Akheth | Apps pagas<br><sub>Tuxera, Paragon, iBoysoft</sub> | Soluções gratuitas<br><sub>ntfs-3g pelo Terminal, Mounty</sub> |
 |---|---|---|---|
@@ -90,7 +90,7 @@ As apps pagas usam controladores próprios, em geral mais rápidos, e têm supor
 
 ## English
 
-macOS can read NTFS drives, the Windows format, but it cannot write to them. Akheth is a menu bar app that takes care of that: when you plug in an NTFS USB stick or external drive, it is ready for reading and writing, on its own and without asking for a password.
+macOS can read NTFS drives, the Windows format, but it cannot write to them. **Akheth NTFS** is a menu bar app that takes care of that: when you plug in an NTFS USB stick or external drive, it is ready for reading and writing, on its own and without asking for a password.
 
 *Akheth* comes from *akhet*, the horizon of Egyptian mythology, where the sun passes from one world to the other. The icon shows those two worlds: the Mac and Windows.
 
@@ -106,7 +106,7 @@ macOS can read NTFS drives, the Windows format, but it cannot write to them. Akh
 - **Your choice of icon** in the **Ícone** menu: the flat one, the stone relief or an image of your own. It also changes the menu bar icon.
 - **Uninstall** from the app itself, which removes what it installed. macFUSE stays, because other apps may use it.
 
-### Why Akheth
+### Why Akheth NTFS
 
 | | Akheth | Paid apps<br><sub>Tuxera, Paragon, iBoysoft</sub> | Free options<br><sub>ntfs-3g from the Terminal, Mounty</sub> |
 |---|---|---|---|

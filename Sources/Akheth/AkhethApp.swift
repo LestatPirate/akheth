@@ -71,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if window == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: SetupView(deps: deps) { window?.close() }))
             w.styleMask = [.titled, .closable, .fullSizeContentView]
-            w.title = "Akheth"; w.titleVisibility = .hidden; w.titlebarAppearsTransparent = true
+            w.title = "Akheth NTFS"; w.titleVisibility = .hidden; w.titlebarAppearsTransparent = true
             w.isReleasedWhenClosed = false; w.isMovableByWindowBackground = true
             w.center()
             window = w
@@ -113,7 +113,7 @@ struct MenuView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Akheth").font(.headline)
+            Text("Akheth NTFS").font(.headline)
             if !deps.ready && deps.engine != .checking {
                 Button { AppDelegate.showSetup() } label: { Label("Falta concluir a instalação", systemImage: "exclamationmark.circle.fill") }
             }

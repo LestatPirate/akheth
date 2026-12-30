@@ -3,7 +3,7 @@
 # Gera dist/Akheth.app e dist/Akheth-<versão>.dmg. Assinatura ad hoc, salvo se SIGN_IDENTITY estiver definida.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-0.1.2}"; BUILD="${BUILD:-1}"; SIGN="${SIGN_IDENTITY:-}"
+VERSION="${VERSION:-0.1.3}"; BUILD="${BUILD:-1}"; SIGN="${SIGN_IDENTITY:-}"
 # Identidade estável: o macOS lembra as permissões (por exemplo, acesso a volumes amovíveis) entre versões.
 # Por omissão, a local «Akheth Release Signing» (porta-chaves próprio, fora do repositório; cópia em ~/.akheth-signing); senão ad hoc.
 KC_ARGS=()
@@ -22,6 +22,8 @@ swift build -c release --arch arm64 --arch x86_64
 BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Akheth"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/engine"
 cp "$BIN" "$APP/Contents/MacOS/"; cp Resources/Akheth.icns LICENSE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
+# Nome mostrado no Finder, no Dock e nos avisos do macOS: «Akheth NTFS» (o ficheiro continua Akheth.app: arranque com o Mac e ajudante).
+for l in pt en; do mkdir -p "$APP/Contents/Resources/$l.lproj"; printf '"CFBundleDisplayName" = "Akheth NTFS";\n"CFBundleName" = "Akheth NTFS";\n' > "$APP/Contents/Resources/$l.lproj/InfoPlist.strings"; done
 mkdir -p "$APP/Contents/Resources/icons"; cp icons/AppIcon-Plano.png icons/AppIcon-Relevo.png "$APP/Contents/Resources/icons/"
 cp engine/{ntfs-3g,ntfs-3g.probe,mkntfs,ntfsfix,COPYING,SOURCE.txt} "$APP/Contents/Resources/engine/"
 cat > "$APP/Contents/Info.plist" <<P
@@ -32,6 +34,8 @@ cat > "$APP/Contents/Info.plist" <<P
 <key>CFBundleExecutable</key><string>Akheth</string>
 <key>CFBundleIdentifier</key><string>io.github.lestatpirate.akheth</string>
 <key>CFBundleName</key><string>Akheth</string>
+<key>CFBundleDisplayName</key><string>Akheth</string>
+<key>LSHasLocalizedDisplayName</key><true/>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>Akheth</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
@@ -45,5 +49,5 @@ for b in "$APP"/Contents/Resources/engine/{ntfs-3g,ntfs-3g.probe,mkntfs,ntfsfix}
 codesign -f ${KC_ARGS[@]+"${KC_ARGS[@]}"} -s "$SIGN" "$APP"; codesign --verify --strict --deep "$APP"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 cp -R "$APP" "$W/"; ln -s /Applications "$W/Applications"
-hdiutil create -quiet -ov -volname Akheth -srcfolder "$W" -format UDZO "dist/Akheth-$VERSION.dmg"
+hdiutil create -quiet -ov -volname "Akheth NTFS" -srcfolder "$W" -format UDZO "dist/Akheth-$VERSION.dmg"
 shasum -a 256 "dist/Akheth-$VERSION.dmg"

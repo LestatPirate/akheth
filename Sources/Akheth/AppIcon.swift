@@ -50,7 +50,7 @@ import SwiftUI
     static func glyph(_ image: NSImage?) -> NSImage {
         let src = image ?? NSImage(named: "Akheth") ?? NSApplication.shared.applicationIconImage ?? NSImage()
         let i = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { r in src.draw(in: r.insetBy(dx: -2, dy: -2)); return true }
-        i.accessibilityDescription = "Akheth"
+        i.accessibilityDescription = "Akheth NTFS"
         return i
     }
 
