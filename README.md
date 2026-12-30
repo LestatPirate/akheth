@@ -84,7 +84,7 @@ As apps pagas usam controladores próprios, em geral mais rápidos, e têm supor
 ### Do mesmo autor
 
 - **[Toth](https://lestatpirate.github.io/toth/pt/)**: captura, anota, grava e edita o ecrã no Mac, numa só app, gratuita e livre.
-- **[Udjath](https://lestatpirate.github.io/udjath/pt/)**: muda a resolução do ecrã no Mac a partir da barra de menu, com reversão automática.
+- **[Udjath Resolution](https://lestatpirate.github.io/udjath/pt/)**: muda a resolução do ecrã no Mac a partir da barra de menu, com reversão automática.
 
 <br>
 
@@ -149,7 +149,7 @@ The paid apps use their own drivers, usually faster, and come with commercial su
 ### By the same author
 
 - **[Toth](https://lestatpirate.github.io/toth/)**: capture, annotate, record and edit your screen on the Mac, in one free, open-source app.
-- **[Udjath](https://lestatpirate.github.io/udjath/)**: switch your Mac's display resolution from the menu bar, with automatic revert.
+- **[Udjath Resolution](https://lestatpirate.github.io/udjath/)**: switch your Mac's display resolution from the menu bar, with automatic revert.
 
 <br>
 
